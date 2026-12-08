@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | 4f7f18c | Hỏi trước (Manual) | src/filters.js | tests 14, pass 7, fail 7 | Giữ | Diff chỉ sửa thân hàm `filterByStatus` ở `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `' Done '` ra `['T3']`, `filterByStatus(tasks)` trả mảng mới 6 phần tử, dữ liệu `done: 'false'`, `1`, `undefined` đều coi là chưa xong. |
 | 2 | B | 98412a6 | Hỏi trước (Manual) | src/report.js | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa thân hàm `countOverdueByAssignee` ở `src/report.js`; 2 test phần B và các test trước đều qua; thử `00:30` ngày `08/12` ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }`, `now` không hợp lệ ném `Thời điểm không hợp lệ`, tên thừa khoảng trắng được trim và `done: 'false'` vẫn tính chưa xong. |
 | 3 | C | 0721647 | Hỏi trước (Manual) | src/tasks.js | tests 14, pass 12, fail 2 | Giữ | Diff chỉ sửa thân hàm `renameTask` ở `src/tasks.js`; 3 test phần C và các test trước đều qua; thử `'   '` / `null` / `123` báo `Tiêu đề phải là chuỗi khác rỗng`, >60 ký tự báo `Tiêu đề tối đa 60 ký tự`, `'T9'` báo `Không có việc T9`, danh sách gốc giữ nguyên. |
+| - | D | 099596a | Không dùng agent | src/tabs.js | tests 14, pass 14, fail 0 | Giữ | Tự viết hàm `renderTabs` ở `src/tabs.js`; toàn bộ 14 test qua; thử `'ACTIVE'` ra `Tất cả (6) · [Đang làm (5)] · Đã xong (1)`, giá trị lạ chọn `Tất cả`. |
 
 ## Yêu cầu đã gửi
 
