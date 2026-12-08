@@ -4,7 +4,11 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
+| 1 | A | 4f7f18c | Hỏi trước (Manual) | src/filters.js | tests 14, pass 7, fail 7 | Giữ | Diff chỉ sửa thân hàm `filterByStatus` ở `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `' Done '` ra `['T3']`, `filterByStatus(tasks)` trả mảng mới 6 phần tử, dữ liệu `done: 'false'`, `1`, `undefined` đều coi là chưa xong. |
 
 ## Yêu cầu đã gửi
 
 Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một mục `### Lượt n`.
+
+### Lượt 1
+Chỉ sửa `src/filters.js`, viết hàm `filterByStatus(tasks, status)` để lọc việc theo trạng thái: `'all'` lấy mọi việc, `'active'` lấy việc chưa xong (`done !== true`), `'done'` lấy việc đã xong (`done === true`). Chuẩn hóa `status` bằng cách bỏ khoảng trắng hai đầu và không phân biệt hoa thường (`' Done '` như `'done'`); nếu `status` không phải chuỗi hoặc không thuộc 3 giá trị trên thì trả mọi việc, không báo lỗi. Luôn trả mảng mới, giữ nguyên thứ tự và không làm thay đổi mảng/đối tượng đầu vào.
