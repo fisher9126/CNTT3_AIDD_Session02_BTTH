@@ -6,6 +6,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 |---|---|---|---|---|---|---|---|
 | 1 | A | 4f7f18c | Hỏi trước (Manual) | src/filters.js | tests 14, pass 7, fail 7 | Giữ | Diff chỉ sửa thân hàm `filterByStatus` ở `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `' Done '` ra `['T3']`, `filterByStatus(tasks)` trả mảng mới 6 phần tử, dữ liệu `done: 'false'`, `1`, `undefined` đều coi là chưa xong. |
 | 2 | B | 98412a6 | Hỏi trước (Manual) | src/report.js | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa thân hàm `countOverdueByAssignee` ở `src/report.js`; 2 test phần B và các test trước đều qua; thử `00:30` ngày `08/12` ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }`, `now` không hợp lệ ném `Thời điểm không hợp lệ`, tên thừa khoảng trắng được trim và `done: 'false'` vẫn tính chưa xong. |
+| 3 | C | 0721647 | Hỏi trước (Manual) | src/tasks.js | tests 14, pass 12, fail 2 | Giữ | Diff chỉ sửa thân hàm `renameTask` ở `src/tasks.js`; 3 test phần C và các test trước đều qua; thử `'   '` / `null` / `123` báo `Tiêu đề phải là chuỗi khác rỗng`, >60 ký tự báo `Tiêu đề tối đa 60 ký tự`, `'T9'` báo `Không có việc T9`, danh sách gốc giữ nguyên. |
 
 ## Yêu cầu đã gửi
 
@@ -16,3 +17,6 @@ Chỉ sửa `src/filters.js`, viết hàm `filterByStatus(tasks, status)` để 
 
 ### Lượt 2
 Chỉ sửa `src/report.js`, viết hàm `countOverdueByAssignee(tasks, now)` đếm số việc quá hạn theo người phụ trách tại thời điểm `now`. Chỉ đưa vào kết quả những người có ít nhất 1 việc quá hạn (không ai thì `{}`). Việc quá hạn là việc có `done !== true` và `due` (dạng `YYYY-MM-DD`) nhỏ hơn ngày của `now` theo giờ máy; `due` trống (`null`, rỗng, thiếu trường) hoặc đúng hôm nay thì bỏ qua. Tên `assignee` bỏ khoảng trắng hai đầu, nếu trống hoặc không có thì ghi `'Chưa giao'`. Nếu `now` không phải `Date` hợp lệ thì ném `Error('Thời điểm không hợp lệ')`. Không làm thay đổi mảng hay phần tử đầu vào.
+
+### Lượt 3
+Chỉ sửa `src/tasks.js`, viết hàm `renameTask(list, id, newTitle)` trả về danh sách mới với việc có mã `id` mang `title` đã bỏ khoảng trắng hai đầu, giữ nguyên danh sách và phần tử gốc. Kiểm tra dữ liệu nhập theo thứ tự: nếu `newTitle` không phải chuỗi hoặc rỗng sau khi trim thì ném `Error('Tiêu đề phải là chuỗi khác rỗng')`; nếu dài hơn 60 ký tự sau khi trim thì ném `Error('Tiêu đề tối đa 60 ký tự')`; nếu không tìm thấy `id` trong `list` thì ném `Error('Không có việc ' + id)`.
